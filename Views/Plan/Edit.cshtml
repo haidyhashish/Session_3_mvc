@@ -1,0 +1,45 @@
+@using GymSystem.ViewModels
+@model PlanEditViewModel
+@{
+    ViewData["Title"] = "Edit Plan";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Edit Plan</h1>
+        <p class="page-sub">@ViewBag.PlanName</p>
+    </div>
+</div>
+
+<form method="post" class="card-r form-card">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="card-pad">
+        <div class="form-grid">
+            <div class="field full">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" class="input-r" readonly />
+            </div>
+            <div class="field">
+                <label asp-for="DurationDays"></label>
+                <input asp-for="DurationDays" class="input-r" />
+                <span asp-validation-for="DurationDays" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Price"></label>
+                <input asp-for="Price" class="input-r" />
+                <span asp-validation-for="Price" class="field-error"></span>
+            </div>
+            <div class="field full">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" class="input-r"></textarea>
+                <span asp-validation-for="Description" class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn-r btn-outline-r" asp-action="Index">Cancel</a>
+        <button type="button" class="btn-r btn-primary-r"><i class="bi bi-check-lg"></i> Save changes</button>
+    </div>
+</form>
