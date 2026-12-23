@@ -354,3 +354,4 @@ $RECYCLE.BIN/
 *.lnk
 
 *.swp
+.idea/
